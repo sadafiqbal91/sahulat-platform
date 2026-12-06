@@ -1,5 +1,6 @@
 const jwt = require("jsonwebtoken");
 const { Server } = require("socket.io");
+const clientOrigins = require("../config/clientOrigins");
 const User = require("../models/User");
 
 let io;
@@ -9,7 +10,7 @@ function attachSocketServer(httpServer) {
 
   io = new Server(httpServer, {
     cors: {
-      origin: process.env.CLIENT_URL,
+      origin: clientOrigins,
       methods: ["GET", "POST"],
     },
   });

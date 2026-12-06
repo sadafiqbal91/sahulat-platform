@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { io } from 'socket.io-client'
 import { useAuth } from './AuthContext'
+import apiUrl from '../api/apiUrl'
 
 const SocketContext = createContext(null)
 
@@ -34,7 +35,7 @@ export function SocketProvider({ children }) {
       return undefined
     }
 
-    const client = io(import.meta.env.VITE_API_URL || 'http://localhost:5000', {
+    const client = io(apiUrl, {
       auth: { token },
       autoConnect: false,
       reconnection: true,
