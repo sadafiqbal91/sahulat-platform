@@ -16,9 +16,16 @@ Sahulat is a MERN-based services marketplace for home services, health appointme
    ```bash
    npm install
    ```
-3. Start MongoDB and run:
+3. Start MongoDB and create the base records:
    ```bash
    npm run seed
+   ```
+4. To add clearly labeled sample bookings after the base seed, optionally run:
+   ```bash
+   npm run seed:demo
+   ```
+5. Start the API:
+   ```bash
    npm run dev
    ```
 
@@ -56,8 +63,15 @@ Sahulat is a MERN-based services marketplace for home services, health appointme
 - `GET /api/notifications` - current user's newest 30 notifications and unread count
 - `PATCH /api/notifications/:id/read` - mark one of the current user's notifications as read
 - `PATCH /api/notifications/read-all` - mark all of the current user's notifications as read
+- `GET /api/admin/stats` - admin-only marketplace totals, breakdowns, revenue, and 14-day booking counts
+- `GET /api/admin/bookings` - admin-only paginated booking search and filtering
+
+Admin booking filters include `search`, `status`, `category`, `area`, `paymentStatus`, `startDate`, and `endDate`, alongside `page` and `limit`. Dates are UTC calendar dates applied to booking creation time. Search input is treated as literal text, not a regular expression.
 
 Provider documents use Cloudinary when all Cloudinary settings are configured; otherwise they are stored under `backend/uploads` and served from `/uploads`.
+
+### Demo bookings
+`npm run seed:demo` adds up to 25 bookings marked with the exact note `Demo data` and a `DEMO ONLY` address. It uses existing seeded customers, services, and verified providers where available, creates paid-booking Transaction records for completed demo bookings, and does not change wallet balances or remove existing bookings. Stable demo addresses make subsequent runs skip already-created records. These records are sample dashboard data, not real customer activity.
 
 ### Booking status rules
 - Providers may accept a request, move it through `On the way` and `In Progress`, complete it, or decline a `Requested` booking.
@@ -67,12 +81,6 @@ Provider documents use Cloudinary when all Cloudinary settings are configured; o
 
 ### Wallet idempotency
 Wallet top-ups and payments require an `Idempotency-Key` header. Retrying an operation with the same key for the same user returns the original transaction result without applying it again; keys already used by another user are rejected. The frontend retains a payment attempt's key for retries. Payment and refund transactions use MongoDB transactions, so use a replica-set deployment such as MongoDB Atlas.
-
-## Architecture
-- Express HTTP server
-- Mongoose models
-- Source layout under `src/`
-- Socket.IO attached to the HTTP server for authenticated, targeted events
 
 ## Known issues
 - Wallet top-ups are simulated; no external payment gateway is connected. MongoDB-backed HTTP and socket behavior requires a reachable database to exercise.
@@ -86,3 +94,19 @@ Wallet top-ups and payments require an `Idempotency-Key` header. Retrying an ope
 
 ## AI tools used
 GitHub Copilot and Claude were used as coding assistants; all code was reviewed and understood by the author.
+
+## Architecture
+- The React + Vite frontend handles role-aware navigation and calls the REST API with JWT bearer tokens.
+- The Express API validates requests, enforces authentication/roles/ownership, and uses Mongoose models for marketplace data.
+- Socket.IO shares the HTTP server and sends authenticated, user-targeted live notifications and booking updates.
+- MongoDB stores users, provider profiles, services, bookings, transactions, and notifications.
+- Provider documents use Cloudinary when configured; otherwise, they are stored in the backend `uploads/` directory and served by Express.
+
+```mermaid
+flowchart LR
+  Browser["React + Vite frontend"] -->|"JWT-authenticated JSON requests"| API["Express REST API"]
+  Browser <-->|"JWT-authenticated targeted events"| Socket["Socket.IO"]
+  API -->|"Mongoose models"| Mongo[("MongoDB")]
+  API -->|"Persist and emit events"| Socket
+  API -->|"Provider documents"| Storage["Cloudinary or backend/uploads"]
+```

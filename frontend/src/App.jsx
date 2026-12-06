@@ -1,4 +1,5 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { useEffect } from 'react'
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import ProtectedRoute from './components/ProtectedRoute'
 import { AuthProvider } from './context/AuthContext'
@@ -17,9 +18,30 @@ import ProviderDashboard from './pages/ProviderDashboard'
 import Providers from './pages/Providers'
 import Register from './pages/Register'
 
+function PageTitleManager() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    let title = 'Sahulat — trusted help, made simple'
+    if (pathname === '/login') title = 'Log in | Sahulat'
+    else if (pathname === '/register') title = 'Create account | Sahulat'
+    else if (pathname === '/admin/register') title = 'Admin registration | Sahulat'
+    else if (pathname === '/providers') title = 'Verified providers | Sahulat'
+    else if (pathname === '/customer') title = 'Customer dashboard | Sahulat'
+    else if (pathname === '/provider') title = 'Provider dashboard | Sahulat'
+    else if (pathname === '/admin') title = 'Admin dashboard | Sahulat'
+    else if (pathname.startsWith('/bookings/') && pathname.endsWith('/receipt')) title = 'Booking receipt | Sahulat'
+    else if (pathname.startsWith('/bookings/')) title = 'Booking details | Sahulat'
+    else if (pathname.startsWith('/book/')) title = 'Book a service | Sahulat'
+    else if (pathname !== '/') title = 'Page not found | Sahulat'
+    document.title = title
+  }, [pathname])
+  return null
+}
+
 function AppRoutes() {
   return (
     <>
+      <PageTitleManager />
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />

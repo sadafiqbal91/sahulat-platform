@@ -7,6 +7,7 @@ import Button from '../components/Button'
 import Card from '../components/Card'
 import Spinner from '../components/Spinner'
 import { useSocket } from '../context/SocketContext'
+import SkeletonList from '../components/SkeletonList'
 
 function createIdempotencyKey() {
   if (window.crypto?.randomUUID) return window.crypto.randomUUID()
@@ -194,7 +195,7 @@ export default function CustomerDashboard() {
       </div>
       {bookingsError && <div className="form-alert" role="alert">{bookingsError}</div>}
       {bookingsLoading ? (
-        <div className="applications-loading"><Spinner label="Loading your bookings" /></div>
+        <SkeletonList className="customer-booking-list" itemClass="customer-booking-card" count={3} />
       ) : bookings.length === 0 && !bookingsError ? (
         <Card className="customer-bookings-empty">
           <span className="dashboard-empty__icon"><CalendarDays size={23} /></span>

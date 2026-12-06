@@ -16,6 +16,7 @@ const adminProviderRoutes = require("./routes/adminProviderRoutes");
 const bookingRoutes = require("./routes/bookingRoutes");
 const walletRoutes = require("./routes/walletRoutes");
 const notificationRoutes = require("./routes/notificationRoutes");
+const adminRoutes = require("./routes/adminRoutes");
 const { attachSocketServer } = require("./sockets");
 const notFound = require("./middleware/notFound");
 const errorHandler = require("./middleware/errorHandler");
@@ -47,6 +48,7 @@ app.use("/api/admin/providers", adminProviderRoutes);
 app.use("/api/bookings", bookingRoutes);
 app.use("/api/wallet", walletRoutes);
 app.use("/api/notifications", notificationRoutes);
+app.use("/api/admin", adminRoutes);
 app.use("/uploads", express.static(path.resolve(__dirname, "..", "uploads")));
 
 app.use(notFound);

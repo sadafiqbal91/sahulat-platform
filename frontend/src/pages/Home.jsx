@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import api from '../api/axios'
 import Button from '../components/Button'
 import Card from '../components/Card'
-import Spinner from '../components/Spinner'
+import SkeletonList from '../components/SkeletonList'
 
 const categories = [
   { title: 'Home Services', description: 'Trusted help for the things that make a house a home.', icon: House, color: 'teal' },
@@ -99,7 +99,7 @@ export default function Home() {
           <p>Explore services currently offered by our marketplace.</p>
         </div>
         {servicesLoading ? (
-          <div className="services-loading"><Spinner label="Loading services" /></div>
+          <SkeletonList className="services-grid" itemClass="service-card" count={3} />
         ) : servicesError ? (
           <div className="form-alert" role="alert">{servicesError}</div>
         ) : services.length === 0 ? (

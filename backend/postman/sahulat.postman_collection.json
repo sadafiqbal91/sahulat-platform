@@ -471,6 +471,32 @@
         ],
         "url": "{{baseUrl}}/api/notifications/read-all"
       }
+    },
+    {
+      "name": "Admin Dashboard Statistics",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/admin/stats"
+      }
+    },
+    {
+      "name": "Admin Bookings Search",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/admin/bookings?page=1&limit=10&search=SH-2026&status=Completed&category=home&area=Lahore&paymentStatus=paid&startDate=2026-01-01&endDate=2026-12-31"
+      }
     }
   ]
 }

@@ -7,6 +7,7 @@ import Button from './Button'
 import Card from './Card'
 import Spinner from './Spinner'
 import { useSocket } from '../context/SocketContext'
+import SkeletonList from './SkeletonList'
 
 const nextAction = {
   Requested: { status: 'Accepted', label: 'Accept job' },
@@ -77,7 +78,7 @@ export default function AssignedJobs() {
       </div>
       {error && <div className="form-alert" role="alert">{error}</div>}
       {loading ? (
-        <div className="applications-loading"><Spinner label="Loading assigned jobs" /></div>
+        <SkeletonList className="customer-booking-list" itemClass="customer-booking-card" count={2} />
       ) : bookings.length === 0 ? (
         <Card className="customer-bookings-empty">
           <span className="dashboard-empty__icon"><CalendarDays size={22} /></span>

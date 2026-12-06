@@ -4,8 +4,8 @@ import { Link } from 'react-router-dom'
 import api from '../api/axios'
 import Button from '../components/Button'
 import Card from '../components/Card'
-import Spinner from '../components/Spinner'
 import VerificationBadge from '../components/VerificationBadge'
+import SkeletonList from '../components/SkeletonList'
 import { useAuth } from '../context/AuthContext'
 import { formatCategory } from '../utils/provider'
 
@@ -85,7 +85,7 @@ export default function Providers() {
       </form>
 
       {loading ? (
-        <div className="providers-loading"><Spinner label="Loading verified providers" /></div>
+        <SkeletonList className="public-provider-grid" itemClass="public-provider-card" count={3} />
       ) : error ? (
         <div className="form-alert" role="alert">{error}</div>
       ) : providers.length === 0 ? (
