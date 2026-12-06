@@ -7,6 +7,7 @@ import Card from '../components/Card'
 import Spinner from '../components/Spinner'
 import StatusTimeline from '../components/StatusTimeline'
 import { useAuth } from '../context/AuthContext'
+import { useSocket } from '../context/SocketContext'
 
 function dateLabel(value) {
   return new Date(value).toLocaleString(undefined, { dateStyle: 'long', timeStyle: 'short' })
@@ -14,6 +15,7 @@ function dateLabel(value) {
 
 export default function BookingDetail() {
   const { user } = useAuth()
+  const { socket } = useSocket()
   const { id } = useParams()
   const [booking, setBooking] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -34,6 +36,36 @@ export default function BookingDetail() {
     loadBooking()
     return () => { active = false }
   }, [id])
+
+  useEffect(() => {
+    if (!socket) return undefined
+    const refreshBooking = (update) => {
+      if (String(update.bookingId) !== String(id)) return
+      setBooking((current) => {
+        if (!current) return current
+        let statusHistory = current.statusHistory || []
+        if (update.historyEntry) {
+          const entryKey = `${update.historyEntry.status}:${update.historyEntry.at}`
+          const exists = statusHistory.some((entry) => `${entry.status}:${entry.at}` === entryKey)
+          if (!exists) statusHistory = [...statusHistory, update.historyEntry]
+        }
+        return {
+          ...current,
+          ...(update.status ? { status: update.status } : {}),
+          ...(update.paymentStatus ? { paymentStatus: update.paymentStatus } : {}),
+          ...(update.paidAt ? { paidAt: update.paidAt } : {}),
+          statusHistory,
+        }
+      })
+      api.get(`/api/bookings/${id}`)
+        .then(({ data }) => setBooking(data.booking))
+        .catch((requestError) => {
+          setError(requestError.response?.data?.message || 'Live booking update received, but details could not be refreshed.')
+        })
+    }
+    socket.on('booking:updated', refreshBooking)
+    return () => socket.off('booking:updated', refreshBooking)
+  }, [id, socket])
 
   if (loading) return <main className="dashboard-page container"><Spinner label="Loading booking" fullPage /></main>
   if (error) return <main className="booking-page container"><div className="form-alert" role="alert">{error}</div><Link to="/customer" className="booking-back"><ArrowLeft size={15} /> Return to dashboard</Link></main>

@@ -5,6 +5,8 @@ const Service = require("../models/Service");
 const User = require("../models/User");
 const generateTrackingNumber = require("../utils/generateTrackingNumber");
 const bookingService = require("../services/bookingService");
+const { createAndEmit } = require("../services/notificationService");
+const { getIO } = require("../sockets");
 
 async function createBooking(req, res, next) {
   try {
@@ -69,6 +71,22 @@ async function createBooking(req, res, next) {
         note: "Booking requested",
         at: new Date(),
       }],
+    });
+    await createAndEmit({
+      userId: provider._id,
+      type: "booking_new",
+      message: `New booking ${booking.trackingNumber} for ${service.name}.`,
+      bookingId: booking._id,
+    });
+    getIO().to(`user:${provider._id}`).emit("booking:new", {
+      bookingId: String(booking._id),
+      trackingNumber: booking.trackingNumber,
+      service: { id: String(service._id), name: service.name, category: service.category },
+      customerName: req.user.name,
+      scheduledAt: booking.scheduledAt,
+      area: booking.area,
+      price: booking.price,
+      status: booking.status,
     });
     return res.status(201).json({ success: true, booking });
   } catch (error) {

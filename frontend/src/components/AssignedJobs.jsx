@@ -6,6 +6,7 @@ import BookingStatusBadge from './BookingStatusBadge'
 import Button from './Button'
 import Card from './Card'
 import Spinner from './Spinner'
+import { useSocket } from '../context/SocketContext'
 
 const nextAction = {
   Requested: { status: 'Accepted', label: 'Accept job' },
@@ -19,6 +20,7 @@ function formatDate(value) {
 }
 
 export default function AssignedJobs() {
+  const { socket } = useSocket()
   const [bookings, setBookings] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -40,6 +42,16 @@ export default function AssignedJobs() {
   useEffect(() => {
     loadBookings()
   }, [loadBookings])
+
+  useEffect(() => {
+    if (!socket) return undefined
+    socket.on('booking:new', loadBookings)
+    socket.on('booking:updated', loadBookings)
+    return () => {
+      socket.off('booking:new', loadBookings)
+      socket.off('booking:updated', loadBookings)
+    }
+  }, [socket, loadBookings])
 
   const updateStatus = async (booking, status) => {
     setActionId(booking._id)

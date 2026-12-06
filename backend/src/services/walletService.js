@@ -78,6 +78,7 @@ async function payForBooking({ userId, bookingId, idempotencyKey }) {
   const session = await mongoose.startSession();
   let transaction;
   let walletBalance;
+  let paidBooking;
   try {
     await session.withTransaction(async () => {
       const booking = await Booking.findOne({
@@ -131,8 +132,9 @@ async function payForBooking({ userId, bookingId, idempotencyKey }) {
       );
       if (!updatedBooking) throw httpError(409, "Booking changed while payment was processing");
       transaction = created;
+      paidBooking = updatedBooking;
     });
-    return { success: true, transaction, walletBalance, replayed: false };
+    return { success: true, transaction, walletBalance, replayed: false, booking: paidBooking };
   } catch (error) {
     const replay = await findExistingTransaction(userId, idempotencyKey);
     if (replay) return transactionResponse(replay);

@@ -2,6 +2,7 @@ const mongoose = require("mongoose");
 const Transaction = require("../models/Transaction");
 const User = require("../models/User");
 const walletService = require("../services/walletService");
+const { createAndEmit, emitBookingUpdated } = require("../services/notificationService");
 
 function getIdempotencyKey(req) {
   const key = req.get("Idempotency-Key");
@@ -80,7 +81,22 @@ async function payForBooking(req, res, next) {
       bookingId: req.body.bookingId,
       idempotencyKey,
     });
-    return res.json(result);
+    const { booking, ...response } = result;
+    if (!result.replayed && booking && booking.provider) {
+      await createAndEmit({
+        userId: booking.provider,
+        type: "payment_received",
+        message: `Payment of PKR ${booking.price} received for booking ${booking.trackingNumber}.`,
+        bookingId: booking._id,
+      });
+      emitBookingUpdated({
+        booking,
+        historyEntry: null,
+        paymentStatus: "paid",
+        paidAt: booking.paidAt,
+      });
+    }
+    return res.json(response);
   } catch (error) {
     next(error);
   }

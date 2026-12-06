@@ -2,6 +2,7 @@ const mongoose = require("mongoose");
 const Booking = require("../models/Booking");
 const Transaction = require("../models/Transaction");
 const User = require("../models/User");
+const { createAndEmit, emitBookingUpdated } = require("./notificationService");
 
 const providerTransitions = {
   Requested: ["Accepted", "Cancelled"],
@@ -109,6 +110,20 @@ async function changeStatus({ bookingId, actor, status, note }) {
         }
       }
     });
+
+    const historyEntry = updatedBooking.statusHistory[updatedBooking.statusHistory.length - 1];
+    const recipientId = actor.role === "provider"
+      ? updatedBooking.customer
+      : updatedBooking.provider;
+    if (recipientId) {
+      await createAndEmit({
+        userId: recipientId,
+        type: "booking_status",
+        message: `Booking ${updatedBooking.trackingNumber} status changed to ${status}.`,
+        bookingId: updatedBooking._id,
+      });
+    }
+    emitBookingUpdated({ booking: updatedBooking, historyEntry });
     return updatedBooking;
   } finally {
     await session.endSession();

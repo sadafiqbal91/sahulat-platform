@@ -35,6 +35,10 @@
     {
       "key": "paymentKey",
       "value": "demo-payment-attempt-001"
+    },
+    {
+      "key": "notificationId",
+      "value": "replace-with-notification-id"
     }
   ],
   "item": [
@@ -59,23 +63,6 @@
         "body": {
           "mode": "raw",
           "raw": "{\n  \"name\": \"New Customer\",\n  \"email\": \"newcustomer@sahulat.test\",\n  \"password\": \"Sahulat@123\",\n  \"role\": \"customer\",\n  \"phone\": \"0300-1111111\",\n  \"area\": \"Lahore\"\n}"
-        },
-        "url": "{{baseUrl}}/api/auth/register"
-      }
-    },
-    {
-      "name": "Register Provider",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"name\": \"New Provider\",\n  \"email\": \"newprovider@sahulat.test\",\n  \"password\": \"Sahulat@123\",\n  \"role\": \"provider\",\n  \"phone\": \"0300-2222222\",\n  \"area\": \"Karachi\",\n  \"category\": \"home\",\n  \"bio\": \"Professional service provider\"\n}"
         },
         "url": "{{baseUrl}}/api/auth/register"
       }
@@ -447,28 +434,7 @@
       }
     },
     {
-      "name": "Create Booking",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{token}}"
-          },
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"serviceId\": \"{{serviceId}}\",\n  \"providerId\": \"{{providerId}}\",\n  \"address\": \"12 Example Street\",\n  \"area\": \"Lahore\",\n  \"scheduledAt\": \"2030-01-15T10:00:00.000Z\",\n  \"notes\": \"Please call on arrival.\"\n}"
-        },
-        "url": "{{baseUrl}}/api/bookings"
-      }
-    },
-    {
-      "name": "My Bookings",
+      "name": "List My Notifications",
       "request": {
         "method": "GET",
         "header": [
@@ -477,130 +443,33 @@
             "value": "Bearer {{token}}"
           }
         ],
-        "url": "{{baseUrl}}/api/bookings/my"
+        "url": "{{baseUrl}}/api/notifications"
       }
     },
     {
-      "name": "Assigned Provider Bookings",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{token}}"
-          }
-        ],
-        "url": "{{baseUrl}}/api/bookings/assigned"
-      }
-    },
-    {
-      "name": "Booking Details",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{token}}"
-          }
-        ],
-        "url": "{{baseUrl}}/api/bookings/{{bookingId}}"
-      }
-    },
-    {
-      "name": "Change Booking Status",
+      "name": "Mark Notification Read",
       "request": {
         "method": "PATCH",
         "header": [
           {
             "key": "Authorization",
             "value": "Bearer {{token}}"
-          },
-          {
-            "key": "Content-Type",
-            "value": "application/json"
           }
         ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"status\": \"Accepted\",\n  \"note\": \"Provider accepted the request.\"\n}"
-        },
-        "url": "{{baseUrl}}/api/bookings/{{bookingId}}/status"
+        "url": "{{baseUrl}}/api/notifications/{{notificationId}}/read"
       }
     },
     {
-      "name": "Booking Receipt",
+      "name": "Mark All Notifications Read",
       "request": {
-        "method": "GET",
+        "method": "PATCH",
         "header": [
           {
             "key": "Authorization",
             "value": "Bearer {{token}}"
           }
         ],
-        "url": "{{baseUrl}}/api/bookings/{{bookingId}}/receipt"
-      }
-    },
-    {
-      "name": "Get Wallet",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{token}}"
-          }
-        ],
-        "url": "{{baseUrl}}/api/wallet"
-      }
-    },
-    {
-      "name": "Wallet Top-up",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{token}}"
-          },
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          },
-          {
-            "key": "Idempotency-Key",
-            "value": "{{topupKey}}"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"amount\": 1000\n}"
-        },
-        "url": "{{baseUrl}}/api/wallet/topup"
-      }
-    },
-    {
-      "name": "Pay Booking with Wallet",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{token}}"
-          },
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          },
-          {
-            "key": "Idempotency-Key",
-            "value": "{{paymentKey}}"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"bookingId\": \"{{bookingId}}\"\n}"
-        },
-        "url": "{{baseUrl}}/api/wallet/pay"
+        "url": "{{baseUrl}}/api/notifications/read-all"
       }
     }
   ]

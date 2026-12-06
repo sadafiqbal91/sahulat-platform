@@ -53,6 +53,9 @@ Sahulat is a MERN-based services marketplace for home services, health appointme
 - `GET /api/wallet` - customer's balance and last 20 transactions
 - `POST /api/wallet/topup` - simulated wallet credit (PKR 100–10,000)
 - `POST /api/wallet/pay` - pay for an unpaid, non-cancelled booking
+- `GET /api/notifications` - current user's newest 30 notifications and unread count
+- `PATCH /api/notifications/:id/read` - mark one of the current user's notifications as read
+- `PATCH /api/notifications/read-all` - mark all of the current user's notifications as read
 
 Provider documents use Cloudinary when all Cloudinary settings are configured; otherwise they are stored under `backend/uploads` and served from `/uploads`.
 
@@ -69,10 +72,17 @@ Wallet top-ups and payments require an `Idempotency-Key` header. Retrying an ope
 - Express HTTP server
 - Mongoose models
 - Source layout under `src/`
-- HTTP server created for later Socket.IO attachment
+- Socket.IO attached to the HTTP server for authenticated, targeted events
 
 ## Known issues
-- Wallet top-ups are simulated; no external payment gateway is connected. Notifications and real-time sockets are not implemented yet.
+- Wallet top-ups are simulated; no external payment gateway is connected. MongoDB-backed HTTP and socket behavior requires a reachable database to exercise.
+
+## Socket.IO
+- Connect to the server with `auth: { token: "<JWT>" }`; the token is verified and the active user is loaded before connection.
+- Each client is automatically added to `user:<userId>`. Admins also join `role:admin`. Clients cannot request rooms or mutate bookings/payments over sockets.
+- `notification:new` is emitted to the notification owner's user room after the notification is saved. Payload: the saved Notification document (`user`, `type`, `message`, optional `booking`, `isRead`, timestamps).
+- `booking:new` is emitted to the assigned provider's user room when a booking is created. Payload: `{ bookingId, trackingNumber, service, customerName, scheduledAt, area, price, status }`.
+- `booking:updated` is emitted to the customer's and assigned provider's rooms after a status change or payment. Payload: `{ bookingId, status, historyEntry, paymentStatus?, paidAt? }`.
 
 ## AI tools used
 GitHub Copilot and Claude were used as coding assistants; all code was reviewed and understood by the author.

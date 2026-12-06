@@ -6,6 +6,7 @@ import BookingStatusBadge from '../components/BookingStatusBadge'
 import Button from '../components/Button'
 import Card from '../components/Card'
 import Spinner from '../components/Spinner'
+import { useSocket } from '../context/SocketContext'
 
 function createIdempotencyKey() {
   if (window.crypto?.randomUUID) return window.crypto.randomUUID()
@@ -17,6 +18,7 @@ function formatDate(value) {
 }
 
 export default function CustomerDashboard() {
+  const { socket } = useSocket()
   const [bookings, setBookings] = useState([])
   const [walletBalance, setWalletBalance] = useState(null)
   const [transactions, setTransactions] = useState([])
@@ -62,6 +64,16 @@ export default function CustomerDashboard() {
     loadBookings()
     loadWallet()
   }, [loadBookings, loadWallet])
+
+  useEffect(() => {
+    if (!socket) return undefined
+    const refreshBookings = () => {
+      loadBookings()
+      loadWallet()
+    }
+    socket.on('booking:updated', refreshBookings)
+    return () => socket.off('booking:updated', refreshBookings)
+  }, [socket, loadBookings, loadWallet])
 
   const topUp = async (event) => {
     event.preventDefault()
