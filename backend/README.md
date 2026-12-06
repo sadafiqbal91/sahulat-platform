@@ -44,8 +44,26 @@ Sahulat is a MERN-based services marketplace for home services, health appointme
 - `GET /api/admin/providers?status=pending|verified|rejected` - admin application list
 - `PATCH /api/admin/providers/:id/verify` - verify a provider
 - `PATCH /api/admin/providers/:id/reject` - reject a provider with `{ "reason": "..." }`
+- `POST /api/bookings` - customer requests a service from a verified provider
+- `GET /api/bookings/my` - customer's own bookings
+- `GET /api/bookings/assigned` - provider's assigned bookings
+- `GET /api/bookings/:id` - booking details for its customer/provider or an admin
+- `PATCH /api/bookings/:id/status` - apply a permitted booking status transition
+- `GET /api/bookings/:id/receipt` - authorized receipt details
+- `GET /api/wallet` - customer's balance and last 20 transactions
+- `POST /api/wallet/topup` - simulated wallet credit (PKR 100–10,000)
+- `POST /api/wallet/pay` - pay for an unpaid, non-cancelled booking
 
 Provider documents use Cloudinary when all Cloudinary settings are configured; otherwise they are stored under `backend/uploads` and served from `/uploads`.
+
+### Booking status rules
+- Providers may accept a request, move it through `On the way` and `In Progress`, complete it, or decline a `Requested` booking.
+- Customers may cancel a `Requested` or `Accepted` booking. Admins may cancel any booking that is not already completed.
+- Every status change is checked against the current status and appended to `statusHistory` atomically; the append-only history is not replaced or edited.
+- Cancelling a paid booking refunds the original price to the customer's wallet in the same MongoDB transaction. A stable booking-specific refund key prevents duplicate refunds.
+
+### Wallet idempotency
+Wallet top-ups and payments require an `Idempotency-Key` header. Retrying an operation with the same key for the same user returns the original transaction result without applying it again; keys already used by another user are rejected. The frontend retains a payment attempt's key for retries. Payment and refund transactions use MongoDB transactions, so use a replica-set deployment such as MongoDB Atlas.
 
 ## Architecture
 - Express HTTP server
@@ -54,7 +72,7 @@ Provider documents use Cloudinary when all Cloudinary settings are configured; o
 - HTTP server created for later Socket.IO attachment
 
 ## Known issues
-- Bookings, payments, and real-time sockets are not implemented yet.
+- Wallet top-ups are simulated; no external payment gateway is connected. Notifications and real-time sockets are not implemented yet.
 
 ## AI tools used
 GitHub Copilot and Claude were used as coding assistants; all code was reviewed and understood by the author.

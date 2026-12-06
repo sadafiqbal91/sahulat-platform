@@ -4,6 +4,9 @@ import ProtectedRoute from './components/ProtectedRoute'
 import { AuthProvider } from './context/AuthContext'
 import AdminDashboard from './pages/AdminDashboard'
 import AdminRegister from './pages/AdminRegister'
+import Book from './pages/Book'
+import BookingDetail from './pages/BookingDetail'
+import BookingReceipt from './pages/BookingReceipt'
 import CustomerDashboard from './pages/CustomerDashboard'
 import Home from './pages/Home'
 import Login from './pages/Login'
@@ -22,6 +25,11 @@ function AppRoutes() {
         <Route path="/register" element={<Register />} />
         <Route path="/providers" element={<Providers />} />
         <Route path="/admin/register" element={<AdminRegister />} />
+        <Route path="/bookings/:id/receipt" element={<ProtectedRoute />}><Route index element={<BookingReceipt />} /></Route>
+        <Route path="/bookings/:id" element={<ProtectedRoute />}><Route index element={<BookingDetail />} /></Route>
+        <Route element={<ProtectedRoute allowedRoles={['customer']} />}>
+          <Route path="/book/:providerId" element={<Book />} />
+        </Route>
         <Route element={<ProtectedRoute allowedRoles={['customer']} />}>
           <Route path="/customer" element={<CustomerDashboard />} />
         </Route>

@@ -38,18 +38,40 @@ const bookingSchema = new mongoose.Schema(
       enum: ["unpaid", "paid"],
       default: "unpaid",
     },
+    paidAt: { type: Date },
+    transaction: { type: mongoose.Schema.Types.ObjectId, ref: "Transaction" },
   },
   { timestamps: true }
 );
 
 bookingSchema.pre(["updateOne", "updateMany", "replaceOne", "findOneAndUpdate", "findOneAndReplace"], function () {
   const update = this.getUpdate() || {};
-  if (
-    Object.prototype.hasOwnProperty.call(update, "statusHistory") ||
-    "$set" in update && Object.prototype.hasOwnProperty.call(update.$set, "statusHistory") ||
-    "$unset" in update && Object.prototype.hasOwnProperty.call(update.$unset, "statusHistory")
-  ) {
+  if (Array.isArray(update) || this.op === "replaceOne" || this.op === "findOneAndReplace") {
     throw new Error("Booking statusHistory is append-only");
+  }
+
+  const paths = Object.keys(update);
+  for (const operator of paths) {
+    if (!operator.startsWith("$")) {
+      if (operator === "statusHistory" || operator.startsWith("statusHistory.")) {
+        throw new Error("Booking statusHistory is append-only");
+      }
+      continue;
+    }
+
+    const values = update[operator];
+    if (!values || typeof values !== "object") continue;
+    for (const [path, value] of Object.entries(values)) {
+      if (path === "statusHistory" && operator === "$push") {
+        if (!value || typeof value !== "object" || Array.isArray(value) || Object.keys(value).some((key) => key.startsWith("$"))) {
+          throw new Error("Booking statusHistory only supports appending one new entry");
+        }
+        continue;
+      }
+      if (path === "statusHistory" || path.startsWith("statusHistory.") || value === "statusHistory") {
+        throw new Error("Booking statusHistory is append-only");
+      }
+    }
   }
 });
 

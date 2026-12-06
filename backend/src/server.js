@@ -13,6 +13,8 @@ const userRoutes = require("./routes/userRoutes");
 const serviceRoutes = require("./routes/serviceRoutes");
 const providerRoutes = require("./routes/providerRoutes");
 const adminProviderRoutes = require("./routes/adminProviderRoutes");
+const bookingRoutes = require("./routes/bookingRoutes");
+const walletRoutes = require("./routes/walletRoutes");
 const notFound = require("./middleware/notFound");
 const errorHandler = require("./middleware/errorHandler");
 
@@ -40,6 +42,8 @@ app.use("/api/users", userRoutes);
 app.use("/api/services", serviceRoutes);
 app.use("/api/providers", providerRoutes);
 app.use("/api/admin/providers", adminProviderRoutes);
+app.use("/api/bookings", bookingRoutes);
+app.use("/api/wallet", walletRoutes);
 app.use("/uploads", express.static(path.resolve(__dirname, "..", "uploads")));
 
 app.use(notFound);

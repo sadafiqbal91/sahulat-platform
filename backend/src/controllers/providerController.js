@@ -40,6 +40,7 @@ async function listVerifiedProviders(req, res, next) {
       .filter((profile) => profile.user)
       .map((profile) => ({
         _id: profile._id,
+        userId: String(profile.user._id),
         name: profile.user.name,
         category: profile.category,
         bio: profile.bio,

@@ -8,6 +8,7 @@ const transactionSchema = new mongoose.Schema(
     type: { type: String, enum: ["debit", "credit"], required: true },
     idempotencyKey: { type: String, unique: true, sparse: true },
     status: { type: String, enum: ["success", "failed"], required: true },
+    balanceAfter: { type: Number },
   },
   { timestamps: true }
 );

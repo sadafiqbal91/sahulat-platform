@@ -7,6 +7,7 @@ import Card from '../components/Card'
 import Input from '../components/Input'
 import Spinner from '../components/Spinner'
 import VerificationBadge from '../components/VerificationBadge'
+import AssignedJobs from '../components/AssignedJobs'
 import { getDocumentUrl } from '../utils/provider'
 
 const categories = ['home', 'health', 'tutoring', 'bills']
@@ -229,6 +230,7 @@ export default function ProviderDashboard() {
           </Card>
         </div>
       )}
+      <AssignedJobs />
     </main>
   )
 }
