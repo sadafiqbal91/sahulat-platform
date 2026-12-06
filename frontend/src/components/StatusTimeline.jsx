@@ -37,7 +37,9 @@ export default function StatusTimeline({ statusHistory = [], currentStatus }) {
               <strong>{status}{current && <span className="status-timeline__current-label">Current</span>}</strong>
               {entry ? (
                 <>
-                  <time dateTime={new Date(entry.at).toISOString()}>{formatTimestamp(entry.at)}</time>
+                  <time dateTime={new Date(entry.timestamp || entry.at).toISOString()}>
+                    {formatTimestamp(entry.timestamp || entry.at)}
+                  </time>
                   {entry.note && <p>{entry.note}</p>}
                 </>
               ) : (

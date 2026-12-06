@@ -16,7 +16,9 @@ import Login from './pages/Login'
 import NotFound from './pages/NotFound'
 import ProviderDashboard from './pages/ProviderDashboard'
 import Providers from './pages/Providers'
+import PublicTracking from './pages/PublicTracking'
 import Register from './pages/Register'
+import TrackSearch from './pages/TrackSearch'
 
 function PageTitleManager() {
   const { pathname } = useLocation()
@@ -26,6 +28,8 @@ function PageTitleManager() {
     else if (pathname === '/register') title = 'Create account | Sahulat'
     else if (pathname === '/admin/register') title = 'Admin registration | Sahulat'
     else if (pathname === '/providers') title = 'Verified providers | Sahulat'
+    else if (pathname === '/track') title = 'Track a booking | Sahulat'
+    else if (pathname.startsWith('/track/')) title = 'Booking tracking | Sahulat'
     else if (pathname === '/customer') title = 'Customer dashboard | Sahulat'
     else if (pathname === '/provider') title = 'Provider dashboard | Sahulat'
     else if (pathname === '/admin') title = 'Admin dashboard | Sahulat'
@@ -48,6 +52,8 @@ function AppRoutes() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/providers" element={<Providers />} />
+        <Route path="/track" element={<TrackSearch />} />
+        <Route path="/track/:trackingNumber" element={<PublicTracking />} />
         <Route path="/admin/register" element={<AdminRegister />} />
         <Route path="/bookings/:id/receipt" element={<ProtectedRoute />}><Route index element={<BookingReceipt />} /></Route>
         <Route path="/bookings/:id" element={<ProtectedRoute />}><Route index element={<BookingDetail />} /></Route>

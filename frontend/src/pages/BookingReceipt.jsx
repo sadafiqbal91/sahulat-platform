@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, Printer, ReceiptText } from 'lucide-react'
 import api from '../api/axios'
@@ -6,6 +6,8 @@ import Button from '../components/Button'
 import Card from '../components/Card'
 import Spinner from '../components/Spinner'
 import BookingStatusBadge from '../components/BookingStatusBadge'
+
+const QRCodeSVG = lazy(() => import('qrcode.react').then((module) => ({ default: module.QRCodeSVG })))
 
 function formatDate(value) {
   return value ? new Date(value).toLocaleString(undefined, { dateStyle: 'long', timeStyle: 'short' }) : '—'
@@ -36,6 +38,7 @@ export default function BookingReceipt() {
   if (loading) return <main className="dashboard-page container"><Spinner label="Loading receipt" fullPage /></main>
   if (error) return <main className="booking-page container"><div className="form-alert" role="alert">{error}</div></main>
   if (!receipt) return null
+  const trackingUrl = `${window.location.origin}/track/${receipt.trackingNumber}`
 
   return (
     <main className="receipt-page container">
@@ -66,6 +69,19 @@ export default function BookingReceipt() {
         <div className="receipt-total">
           <span>Total amount</span>
           <strong>PKR {Number(receipt.amount).toLocaleString('en-PK')}</strong>
+        </div>
+        <div className="receipt-track-qr">
+          <Suspense fallback={<span className="receipt-track-qr__loading">Preparing tracking code…</span>}>
+            <QRCodeSVG
+              value={trackingUrl}
+              size={112}
+              level="M"
+              fgColor="#0F4C5C"
+              bgColor="#FFFFFF"
+              title="Track this Sahulat booking"
+            />
+          </Suspense>
+          <span>Scan to track this booking</span>
         </div>
         <footer className="receipt-footer">
           <p>Thank you for choosing Sahulat.</p>

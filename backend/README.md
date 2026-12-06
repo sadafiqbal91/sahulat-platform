@@ -37,6 +37,7 @@ Sahulat is a MERN-based services marketplace for home services, health appointme
 
 ## API overview
 - `GET /api/health` - reports API and MongoDB status
+- `GET /api/public/track/:trackingNumber` - public safe status history (30 requests per 15 minutes per IP)
 - `POST /api/auth/register` - register a customer or provider
 - `POST /api/auth/register-admin` - register an admin using `ADMIN_INVITE_CODE`
 - `POST /api/auth/login` - authenticate and receive a JWT

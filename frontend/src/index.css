@@ -4124,3 +4124,236 @@ textarea:focus-visible,
     left: 0;
   }
 }
+
+.public-track-page {
+  min-height: calc(100vh - 138px);
+  padding-top: 62px;
+  padding-bottom: 75px;
+}
+
+.public-track-intro {
+  max-width: 650px;
+  margin: 0 auto 27px;
+  text-align: center;
+}
+
+.public-track-intro .eyebrow {
+  justify-content: center;
+}
+
+.public-track-intro h1 {
+  margin: 15px 0 10px;
+  font-size: clamp(38px, 5vw, 55px);
+}
+
+.public-track-intro > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.track-search-card {
+  width: min(590px, 100%);
+  margin: 0 auto;
+  padding: 23px;
+}
+
+.track-search-card form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 12px;
+}
+
+.track-search-card .button {
+  min-height: 45px;
+}
+
+.track-search-hint {
+  margin: 15px 0 0;
+  color: #78888d;
+  font-size: 9px;
+  line-height: 1.6;
+}
+
+.public-track-page > .booking-back {
+  margin-bottom: 22px;
+}
+
+.public-track-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.public-track-heading h1 {
+  margin: 9px 0 7px;
+  color: var(--teal);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(22px, 4vw, 30px);
+  letter-spacing: 0.01em;
+}
+
+.public-track-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.public-track-grid {
+  display: grid;
+  grid-template-columns: minmax(230px, 0.78fr) minmax(0, 1.22fr);
+  align-items: start;
+  gap: 15px;
+}
+
+.public-track-summary,
+.public-track-timeline {
+  padding: 22px;
+}
+
+.public-track-summary h2,
+.public-track-timeline h2 {
+  margin: 9px 0 17px;
+  color: var(--ink);
+  font-size: 22px;
+}
+
+.public-track-summary__facts {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 15px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.public-track-summary__facts > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #566a70;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.public-track-summary__facts svg {
+  flex: 0 0 auto;
+  color: var(--teal);
+}
+
+.public-track-category {
+  display: inline-flex;
+  margin-top: 14px;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #fff3d8;
+  color: #835600;
+  font-size: 8px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.public-track-timeline__heading h2 {
+  margin-bottom: 10px;
+}
+
+.track-result-state {
+  width: min(510px, 100%);
+  min-height: 250px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  margin: 35px auto 0;
+  padding: 25px;
+  text-align: center;
+}
+
+.track-result-state__icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 13px;
+  border-radius: 13px;
+  background: var(--teal-soft);
+  color: var(--teal);
+}
+
+.track-result-state h1 {
+  margin: 0 0 8px;
+  font-size: 25px;
+}
+
+.track-result-state p {
+  margin: 0 0 19px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.receipt-track-qr {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 8px;
+  margin: 21px auto 4px;
+  color: #627378;
+  font-size: 9px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.receipt-track-qr svg {
+  width: 112px;
+  height: 112px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.receipt-track-qr__loading {
+  min-height: 112px;
+  display: grid;
+  place-items: center;
+  color: #78888d;
+  font-size: 8px;
+}
+
+@media (max-width: 760px) {
+  .public-track-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .public-track-page {
+    padding-top: 40px;
+  }
+
+  .track-search-card {
+    padding: 17px;
+  }
+
+  .track-search-card form {
+    grid-template-columns: 1fr;
+  }
+
+  .track-search-card .button {
+    width: 100%;
+  }
+
+  .public-track-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .public-track-summary,
+  .public-track-timeline {
+    padding: 18px;
+  }
+}

@@ -130,6 +130,7 @@ export default function Navbar() {
           <div className="nav__links">
             <NavLink to="/" onClick={closeMenu} end>Home</NavLink>
             <NavLink to="/providers" onClick={closeMenu}>Providers</NavLink>
+            <NavLink to="/track" onClick={closeMenu}>Track a booking</NavLink>
             {user && (
               <NavLink to={getDashboardPath(user.role)} onClick={closeMenu}>
                 Dashboard

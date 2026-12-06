@@ -17,6 +17,7 @@ const bookingRoutes = require("./routes/bookingRoutes");
 const walletRoutes = require("./routes/walletRoutes");
 const notificationRoutes = require("./routes/notificationRoutes");
 const adminRoutes = require("./routes/adminRoutes");
+const publicTrackingRoutes = require("./routes/publicTrackingRoutes");
 const { attachSocketServer } = require("./sockets");
 const notFound = require("./middleware/notFound");
 const errorHandler = require("./middleware/errorHandler");
@@ -39,8 +40,17 @@ const authLimiter = rateLimit({
   message: { success: false, message: "Too many authentication requests. Please try again later." },
 });
 
+const publicTrackingLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 30,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+  message: { success: false, message: "Too many tracking requests. Please try again later." },
+});
+
 app.use("/api", healthRoutes);
 app.use("/api/auth", authLimiter, authRoutes);
+app.use("/api/public/track", publicTrackingLimiter, publicTrackingRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/services", serviceRoutes);
 app.use("/api/providers", providerRoutes);

@@ -39,6 +39,10 @@
     {
       "key": "notificationId",
       "value": "replace-with-notification-id"
+    },
+    {
+      "key": "trackingNumber",
+      "value": "SH-2026-0001"
     }
   ],
   "item": [
@@ -496,6 +500,14 @@
           }
         ],
         "url": "{{baseUrl}}/api/admin/bookings?page=1&limit=10&search=SH-2026&status=Completed&category=home&area=Lahore&paymentStatus=paid&startDate=2026-01-01&endDate=2026-12-31"
+      }
+    },
+    {
+      "name": "Public Booking Tracking",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/public/track/{{trackingNumber}}"
       }
     }
   ]
